@@ -102,14 +102,14 @@ class ConscriptionBMI extends HTMLElement {
       $('#pin').setAttribute('cx',x);
       $('#pin').setAttribute('cy',y);
       $('#caption').textContent = 'Таблица ИМТ для роста ' + number(h) + ' см';
-      const range = (i, factor, weight) => {
-        const format = n => number(weight ? (n * factor).toFixed(2) : n);
-        if (!i) return '&lt; ' + format(18.5);
-        if (i===1) return format(18.5) + '–' + format(19.4);
-        if (i===6) return '≥ ' + format(40);
-        return format(stops[i]) + ' – &lt;' + format(stops[i+1]);
-      };
-      $('tbody').innerHTML = bands.map((b,i) => '<tr'+ (band === i ? ' aria-current="true"' : '') + '><th scope="row"><i style="background:'+colors[i]+'"></i>'+b[1]+'</th><td>'+range(i,1,false)+'</td><td>'+range(i,m*m,true)+'</td></tr>').join('');
+      const kg = units => number((units / 100).toFixed(2));
+      const bmiRanges = ['&lt; 18,5', '18,5–19,4', '19,5 – &lt;25', '25 – &lt;30', '30 – &lt;35', '35 – &lt;40', '≥ 40'];
+      $('tbody').innerHTML = weightRanges(h).map(({band:i, min, max}) => {
+        const weight = min === null ? '≤ '+kg(max) : max === null ? '≥ '+kg(min) : kg(min)+'–'+kg(max);
+        const name = i === -1 ? 'Пограничное значение' : bands[i][1];
+        const interval = i === -1 ? '19,4 &lt; ИМТ &lt; 19,5' : bmiRanges[i];
+        return '<tr'+ (band === i ? ' aria-current="true"' : '') + '><th scope="row"><i style="background:'+(colors[i] || '#a3afbf')+'"></i>'+name+'</th><td>'+interval+'</td><td>'+weight+'</td></tr>';
+      }).join('');
     }
     root.querySelectorAll('[name=age]').forEach(radio => radio.onchange = render);
     $('#reset').onclick = () => {

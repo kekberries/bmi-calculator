@@ -1,7 +1,36 @@
 const assert = require('node:assert/strict');
-const { calculate } = require('./core.js');
+const { calculate, weightRanges } = require('./core.js');
 const { test } = require('node:test');
 const adult = (h,w) => calculate(h,w,true);
+
+test('161 см — обе стороны каждой границы таблицы', () => {
+  const ranges = weightRanges('161,00');
+  assert.deepEqual(ranges.map(r => [r.min,r.max]), [
+    [null,4795],[4796,5028],[5029,5054],[5055,6480],
+    [6481,7776],[7777,9072],[9073,10368],[10369,null]
+  ]);
+  for (const [kg,band] of [[47.95,0],[47.96,1],[50.28,1],[50.29,-1],[103.68,5],[103.69,6]]) {
+    assert.equal(adult(161,kg).band,band);
+  }
+});
+test('Точные границы не смещаются и дробный рост поддерживается', () => {
+  assert.deepEqual(weightRanges(200).map(r=>r.min),[null,7400,7761,7800,10000,12000,14000,16000]);
+  assert.equal(weightRanges('161,5').at(-1).min,10433);
+  assert.equal(weightRanges(''),null);
+});
+test('Все значения роста с шагом 0,01 см — без пропусков и пересечений', () => {
+  for (let h=10000; h<=25000; h++) {
+    const rows = weightRanges(h/100);
+    for (const [i,row] of rows.entries()) {
+      if (i) assert.equal(rows[i-1].max+1,row.min);
+      if (row.max!==null && row.min!==null) assert.ok(row.min<=row.max);
+      for (const w of [row.min,row.max]) {
+        if (w===null || w<2000 || w>35000) continue;
+        assert.equal(adult(h/100,w/100).band,row.band);
+      }
+    }
+  }
+});
 
 test('Ручной пример и десятичная запятая', () => {
   assert.equal(adult(175,55).display,'17,96');

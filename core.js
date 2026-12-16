@@ -44,4 +44,23 @@ function calculate(height, weight, adult) {
   const display = crossing && adult ? (bmi < crossing ? '< ' : '> ') + rounded : rounded;
   return { h, w, bmi, display: display.replace('.', ','), adult, special, gap, band, title, note };
 }
-if (typeof module !== 'undefined' && module.exports) module.exports = { calculate, parseMeasure, bands };
+// Inclusive limits in 0.01 kg. Height is measured in 0.01 cm and BMI in tenths.
+// All products are exact integers below Number.MAX_SAFE_INTEGER.
+function weightRanges(height) {
+  const h = parseMeasure(height, 'height');
+  if (h === null) return null;
+  const square = Math.round(h * 100) ** 2;
+  const first = tenths => Math.ceil(tenths * square / 10000000);
+  const last = tenths => Math.floor(tenths * square / 10000000);
+  const starts = [185, 195, 250, 300, 350, 400].map(first);
+  const endLow = last(194);
+  return [
+    {band:0, min:null, max:starts[0]-1},
+    {band:1, min:starts[0], max:endLow},
+    {band:-1, min:endLow+1, max:starts[1]-1},
+    ...starts.slice(1).map((min, i) => ({
+      band:i+2, min, max:starts[i+2] === undefined ? null : starts[i+2]-1
+    }))
+  ];
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { calculate, parseMeasure, bands, weightRanges };
