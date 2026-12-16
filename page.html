@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор ИМТ для призывников — ВОЕННИК.РУ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#10294d;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{width:min(1020px,93%);margin:0 auto;padding:32px 0}
+header,header a{display:flex;align-items:center}
+header{justify-content:space-between;margin-bottom:32px}
+header a{font-size:15px;font-weight:600;color:#164ed0;text-decoration:none;gap:9px}
+header a:hover{text-decoration:underline}
+header a:first-child{font-size:20px;letter-spacing:-.8px;font-weight:850;color:#12366d}
+h1{font-size:clamp(30px,4.1vw,48px);letter-spacing:-.048em;line-height:1.1;margin:0;text-wrap:balance}
+main>p{margin:12px 0 25px;color:#486280;font-size:18px}
+@media(max-width:720px){main{padding-top:16px}header{margin-bottom:22px}header a:first-child{font-size:16px;gap:6px}header svg{width:27px}header a{font-size:13px}main>p{font-size:15px;margin:10px 0 18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="https://voennikru.ru/" rel="noreferrer" target="_blank"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1856db"/><path fill="white" d="M5 10h8l7 14 7-14h8L24 31h-8z"/><path fill="#9adfff" d="M16 10h8l-4 8z"/></svg>ВОЕННИК.РУ</a>
+<a href="https://voennikru.ru/imt-i-armiya" target="_blank" rel="noreferrer">ИМТ и армия ↗</a>
+</header>
+<h1>Калькулятор ИМТ для призывников</h1>
+<p>Укажите рост и вес. Калькулятор покажет ваш ИМТ и объяснит, как его учитывают в военкомате.</p>
+<conscription-bmi></conscription-bmi>
+<noscript>Включите JavaScript для расчёта или разделите вес в килограммах на квадрат роста в метрах.</noscript>
+</main>
+<script>/*WIDGET*/</script>
+</body>
+</html>
