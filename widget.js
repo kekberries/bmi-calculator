@@ -15,9 +15,12 @@ class ConscriptionBMI extends HTMLElement {
         <div class="measure">
           <div class="row"><label for="${key}">${title}</label>
             <div class="stepper">
-              <button type="button" aria-label="Уменьшить ${title.toLowerCase()}" data-step="-1">−</button>
-              <input id="${key}" aria-label="${title}, ${unit}" aria-describedby="${key}-error" type="text" inputmode="decimal" autocomplete="off" value="${defaults[key]}" maxlength="8"><span>${unit}</span>
-              <button type="button" aria-label="Увеличить ${title.toLowerCase()}" data-step="1">+</button>
+              <button type="button" aria-label="Уменьшить ${title.toLowerCase()}" data-step="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/></svg></button>
+              <label class="reading">
+                <input id="${key}" aria-label="${title}, ${unit}" aria-describedby="${key}-error" type="text" inputmode="decimal" autocomplete="off" value="${defaults[key]}" maxlength="8">
+                <span>${unit}</span>
+              </label>
+              <button type="button" aria-label="Увеличить ${title.toLowerCase()}" data-step="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M10 3V17"/></svg></button>
             </div>
           </div>
           <input type="range" id="${key}-slider" aria-label="${title}, ползунок в ${unit}" min="${min}" max="${max}" step="0.1" value="${defaults[key]}">
@@ -38,7 +41,7 @@ class ConscriptionBMI extends HTMLElement {
         }
       });
       slider.addEventListener('input', () => set(+slider.value));
-      for (const button of input.parentElement.querySelectorAll('button')) {
+      for (const button of input.closest('.stepper').querySelectorAll('button')) {
         button.onclick = () => set((parseMeasure(input.value, key) ?? defaults[key]) + Number(button.dataset.step));
       }
     }
@@ -68,8 +71,10 @@ class ConscriptionBMI extends HTMLElement {
         input.setAttribute('aria-invalid', String(n === null));
         if (n !== null) slider.value = n;
         slider.style.setProperty('--pos', ((slider.value-min)/(max-min)*100)+'%');
-        input.parentElement.firstElementChild.disabled = n === min;
-        input.parentElement.lastElementChild.disabled = n === max;
+        input.style.setProperty('--digits', Math.max(1,input.value.replace(/[.,]/g,'').length) + (/[.,]/.test(input.value) ? .52 : 0) + 'ch');
+        const stepper = input.closest('.stepper');
+        stepper.firstElementChild.disabled = n === min;
+        stepper.lastElementChild.disabled = n === max;
       }
       const result = calculate($('#height').value, $('#weight').value, adult);
       const show = !!result && adult;

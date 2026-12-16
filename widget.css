@@ -26,10 +26,15 @@ svg:not(#dial){width:19px;height:19px;fill:none;stroke:currentColor;stroke-width
 .switch span{display:block;text-align:center;padding:10px 0;border-radius:10px}
 .switch input:checked+span{background:white;color:var(--blue);box-shadow:0 2px 6px #0e35721c}
 .measure{margin-top:24px}
-.stepper{display:flex;align-items:center;border:1px solid #d8e2f0;border-radius:12px;padding:2px;gap:2px}
-.stepper input{width:3.35em;font-size:20px;text-align:right;font-weight:650;cursor:text;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
-.stepper span{color:#516986;font-size:15px;margin:0 9px 0 2px}
-.stepper button{width:39px;height:39px;background:#eff5ff;border-radius:9px;font-size:24px;line-height:1}
+.stepper{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;border:1px solid #d8e2f0;border-radius:14px;padding:3px;width:202px;max-width:calc(100% - 52px)}
+.stepper .reading{display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:0;cursor:text;line-height:1.2}
+.stepper input{width:calc(var(--digits,3ch) + 2px);min-width:0;max-width:calc(100% - 26px);font-size:20px;text-align:center;font-weight:650;cursor:text;font-variant-numeric:tabular-nums}
+.stepper span{color:#516986;font-size:15px;font-weight:500;min-width:0}
+.stepper button{width:42px;height:42px;display:grid;place-items:center;background:#eff5ff;border-radius:10px;touch-action:manipulation}
+.stepper button svg{display:block;width:18px;height:18px;stroke-width:2}
+.stepper button:hover:not(:disabled){background:#e2edff}
+.stepper button:active:not(:disabled){background:#d3e4ff}
+.stepper:focus-within{border-color:var(--blue)}
 .stepper:has([aria-invalid=true]){border-color:#b83137}
 [role=alert]{color:#a12729;font-size:14px}
 input[type=range]{appearance:none;display:block;width:100%;margin:9px 0 0;height:32px;background:linear-gradient(to right,var(--blue) var(--pos),#e3eaf5 var(--pos)) center/100% 6px no-repeat}
